@@ -26,26 +26,25 @@ html.lenis body {
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --breakpoint-xs: 375px;
 
-  /* Semantic tokens map to per-theme CSS vars below */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: #6366f1;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #10b981;
-  --color-secondary-foreground: #052e1b;
+  --color-primary: #22d3ee;
+  --color-primary-foreground: #031317;
+  --color-secondary: #2dd4bf;
+  --color-secondary-foreground: #03201c;
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: #6366f1;
+  --color-ring: #22d3ee;
   --color-destructive: var(--destructive);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -54,69 +53,40 @@ html.lenis body {
 
   --radius: 0.75rem;
 
-  --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.4), 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.25);
-  --shadow-glow-emerald: 0 0 30px rgba(16, 185, 129, 0.2);
+  --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.5), 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 28px rgba(34, 211, 238, 0.28);
+  --shadow-glow-emerald: 0 0 28px rgba(45, 212, 191, 0.22);
 }
 
-/* ─── Light theme (refined "studio" equivalent, not an inversion) ─────── */
-:root {
-  --background: #f1f3fb;
-  --foreground: #14141b;
-  --card: #ffffff;
-  --card-foreground: #14141b;
-  --popover: #ffffff;
-  --popover-foreground: #14141b;
-  --primary: #4f46e5;
-  --primary-foreground: #ffffff;
-  --secondary: #059669;
-  --secondary-foreground: #ffffff;
-  --muted: #e9ebf4;
-  --muted-foreground: #5b6270;
-  --accent: #eef0f8;
-  --accent-foreground: #14141b;
-  --destructive: #ef4444;
-  --border: #dde0ec;
-  --input: #dde0ec;
-  --ring: #6366f1;
-
-  /* Aurora system — light (soft, low-alpha tints) */
-  --grid-color: rgba(15, 23, 42, 0.05);
-  --aurora-indigo: rgba(79, 70, 229, 0.16);
-  --aurora-indigo-soft: rgba(99, 102, 241, 0.08);
-  --aurora-emerald: rgba(5, 150, 105, 0.16);
-  --aurora-emerald-soft: rgba(16, 185, 129, 0.09);
-  --bg-deep: #e7eaf5;
-}
-
-/* ─── Dark theme (premium Midnight Indigo identity) ────────────────────── */
+/* ─── Single dark "teal studio" theme (applies with or without .dark) ─── */
+:root,
 .dark {
-  --background: #070914;
-  --foreground: #f5f5f5;
-  --card: #0c0e1a;
-  --card-foreground: #f5f5f5;
-  --popover: #0c0e1a;
-  --popover-foreground: #f5f5f5;
-  --primary: #6366f1;
-  --primary-foreground: #ffffff;
-  --secondary: #10b981;
-  --secondary-foreground: #052e1b;
-  --muted: #0d1020;
-  --muted-foreground: #8a8a93;
-  --accent: #11142a;
-  --accent-foreground: #f5f5f5;
+  --background: #05070a;
+  --foreground: #f4f7f8;
+  --card: #0b0f14;
+  --card-foreground: #f4f7f8;
+  --popover: #0b0f14;
+  --popover-foreground: #f4f7f8;
+  --primary: #22d3ee;
+  --primary-foreground: #031317;
+  --secondary: #2dd4bf;
+  --secondary-foreground: #03201c;
+  --muted: #0a0e13;
+  --muted-foreground: #8b95a1;
+  --accent: #0f151b;
+  --accent-foreground: #f4f7f8;
   --destructive: #f87171;
-  --border: #1c2036;
-  --input: #1c2036;
-  --ring: #6366f1;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #22d3ee;
 
-  /* Aurora system — dark (indigo #6366F1 + emerald #10B981) */
-  --grid-color: rgba(255, 255, 255, 0.045);
-  --aurora-indigo: rgba(99, 102, 241, 0.22);
-  --aurora-indigo-soft: rgba(99, 102, 241, 0.10);
-  --aurora-emerald: rgba(16, 185, 129, 0.16);
-  --aurora-emerald-soft: rgba(16, 185, 129, 0.09);
-  --bg-deep: #050810;
+  --grid-color: rgba(255, 255, 255, 0.035);
+  --aurora-indigo: rgba(34, 211, 238, 0.14);
+  --aurora-indigo-soft: rgba(34, 211, 238, 0.07);
+  --aurora-emerald: rgba(45, 212, 191, 0.12);
+  --aurora-emerald-soft: rgba(45, 212, 191, 0.06);
+  --bg-deep: #030507;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -131,7 +101,7 @@ html.lenis body {
   }
 
   ::selection {
-    background-color: rgba(99, 102, 241, 0.3);
+    background-color: rgba(34, 211, 238, 0.3);
     color: inherit;
   }
 
@@ -248,13 +218,13 @@ html.dark {
 /* Radial glow used behind hero / sections */
 @utility radial-glow {
   background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 0%),
-      var(--glow-color, rgba(99, 102, 241, 0.18)),
+      var(--glow-color, rgba(34, 211, 238, 0.14)),
       transparent 60%);
 }
 
 @utility text-gradient {
   @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(120deg, #818cf8, #34d399, #818cf8);
+  background-image: linear-gradient(100deg, #2dd4bf 0%, #22d3ee 45%, #3b82f6 100%);
   background-size: 200% 200%;
   animation: gradient-shift 6s ease infinite;
 }
@@ -461,6 +431,92 @@ html.dark {
 
 @utility animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+
+/* ─── Reference-style primitives ─────────────────────────────────────── */
+@utility pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  background: rgba(34, 211, 238, 0.07);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5eead4;
+  letter-spacing: 0.01em;
+}
+
+@utility card-dark {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005)), var(--card);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    border-color: rgba(34, 211, 238, 0.28);
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.06), 0 18px 50px -20px rgba(34, 211, 238, 0.25);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #a3adb8;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #34e0f5, #14c5dd);
+  color: #031317;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 8px 30px -8px rgba(34, 211, 238, 0.55);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 14px 40px -8px rgba(34, 211, 238, 0.7);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 20, 26, 0.75);
+  backdrop-filter: blur(10px);
+  color: #f4f7f8;
+  font-weight: 600;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.08);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55), 0 0 12px rgba(34, 211, 238, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0), 0 0 18px rgba(34, 211, 238, 0.9); }
+}
+
+@utility animate-glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
 }
 
 /* Honour reduced-motion preferences */

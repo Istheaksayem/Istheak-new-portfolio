@@ -4,19 +4,22 @@ import { motion } from "motion/react";
 import { services } from "@/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionBackground } from "@/components/ui/SectionBackground";
+import { Sparkles } from "lucide-react";
 
 export function Services() {
   return (
-    <section id="services" className="relative overflow-hidden bg-muted/30 section-padding">
+    <section id="services" className="relative overflow-hidden section-padding">
       <SectionBackground variant="services" />
       <div className="container-fluid mx-auto max-w-5xl">
         <SectionHeading
+          icon={Sparkles}
           label="What I Build"
-          title="Services"
+          title="Services I"
+          highlight="Offer"
           description="End-to-end product development — from a blank canvas to a deployed, living application."
         />
 
-        <div className="mt-8 border-t border-border/50">
+        <div className="card-dark overflow-hidden !rounded-3xl">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
@@ -27,14 +30,14 @@ export function Services() {
             >
               <div
                 data-cursor="link"
-                className="group relative flex items-center justify-between gap-4 border-b border-border/50 px-2 py-7 transition-colors duration-300 hover:bg-gradient-to-r hover:from-primary/[0.06] hover:to-transparent sm:px-6"
+                className="group relative flex items-center justify-between gap-4 border-b border-white/[0.06] px-5 py-7 transition-colors duration-300 hover:bg-gradient-to-r hover:from-primary/[0.07] hover:to-transparent sm:px-8"
               >
                 <div className="flex items-baseline gap-5 sm:gap-8">
                   <span className="font-mono text-sm text-muted-foreground transition-colors group-hover:text-primary">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="font-display text-2xl font-semibold tracking-tight transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
+                    <h3 className="font-display text-xl font-bold tracking-tight text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary sm:text-3xl">
                       {service.title}
                     </h3>
                     <div className="grid grid-rows-[0fr] transition-all duration-300 ease-out group-hover:grid-rows-[1fr]">

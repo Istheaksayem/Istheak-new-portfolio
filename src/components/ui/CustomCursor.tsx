@@ -90,8 +90,8 @@ export function CustomCursor() {
         />
       </div>
       <style>{`
-        [data-variant="link"] { width: 46px !important; height: 46px !important; background-color: rgba(99,102,241,0.08); }
-        [data-variant="project"], [data-variant="image"] { width: 64px !important; height: 64px !important; background-color: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.7); }
+        [data-variant="link"] { width: 46px !important; height: 46px !important; background-color: rgba(34,211,238,0.08); }
+        [data-variant="project"], [data-variant="image"] { width: 64px !important; height: 64px !important; background-color: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.7); }
         [data-variant="project"] span, [data-variant="image"] span { opacity: 1 !important; }
       `}</style>
     </>

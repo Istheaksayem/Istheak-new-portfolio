@@ -9,6 +9,7 @@ import { projects, type Project } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BrowserMockup } from "@/components/ui/BrowserMockup";
 import { SectionBackground } from "@/components/ui/SectionBackground";
+import { FolderGit2 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,9 +83,11 @@ export function Projects() {
       <SectionBackground variant="projects" />
       <div ref={rootRef} className="container-fluid mx-auto max-w-6xl">
         <SectionHeading
+          icon={FolderGit2}
           label="Selected Work"
-          title="Projects That Speak"
-          description="A few products I've designed and built end to end — from architecture to the final pixel."
+          title="Featured Projects That"
+          highlight="Speak"
+          description="A few products I've designed and built end to end, from architecture to the final pixel."
         />
 
         <div className="mt-4 space-y-24 sm:space-y-32">
@@ -98,20 +101,20 @@ export function Projects() {
                 }`}
               >
                 <div className="project-text space-y-5">
-                  <span className="block font-display text-6xl font-bold text-border/60 sm:text-7xl">
+                  <span className="block font-display text-6xl font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(34,211,238,0.35)] sm:text-7xl">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  <h3 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
                     {project.title}
                   </h3>
-                  <p className="max-w-md text-muted-foreground">
+                  <p className="max-w-md leading-relaxed text-white/65">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-border/60 bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
+                        className="chip"
                       >
                         {tag}
                       </span>
@@ -124,7 +127,7 @@ export function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor="link"
-                        className="group inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-all hover:shadow-glow"
+                        className="btn-primary group h-11 px-6 text-sm"
                       >
                         View Project
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -136,7 +139,7 @@ export function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor="link"
-                        className="inline-flex h-11 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                        className="btn-ghost h-11 px-6 text-sm"
                       >
                         <GitHubIcon />
                         Source
@@ -150,7 +153,7 @@ export function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="image"
-                  className="project-image block"
+                  className="project-image group/img relative block rounded-2xl transition-shadow duration-500 hover:shadow-[0_0_0_1px_rgba(34,211,238,0.35),0_30px_80px_-30px_rgba(34,211,238,0.45)]"
                   aria-label={`Open ${project.title}`}
                 >
                   <BrowserMockup url={project.liveUrl?.replace(/^https?:\/\//, "")}>
@@ -159,11 +162,14 @@ export function Projects() {
                         src={project.image!}
                         alt={project.title}
                         fill
-                        className="object-cover transition-transform duration-700 hover:scale-105"
+                        className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/img:scale-[1.06]"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
                     </div>
                   </BrowserMockup>
+                  <span className="pointer-events-none absolute right-4 bottom-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-primary text-[#031317] opacity-0 shadow-glow transition-all duration-500 group-hover/img:translate-y-0 group-hover/img:opacity-100">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </span>
                 </a>
               </article>
             );

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { whyWorkWithMe } from "@/data/whyWorkWithMe";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionBackground } from "@/components/ui/SectionBackground";
+import { ShieldCheck } from "lucide-react";
 
 export function WhyWorkWithMe() {
   return (
@@ -11,12 +12,14 @@ export function WhyWorkWithMe() {
       <SectionBackground variant="why" />
       <div className="container-fluid mx-auto max-w-5xl">
         <SectionHeading
-          label="Why Istheak?"
-          title="More Than A Coder"
+          icon={ShieldCheck}
+          label="Why Work With Me"
+          title="More Than Just A"
+          highlight="Coder"
           description="Principles that shape how I approach every project — and the difference you'll feel in the result."
         />
 
-        <div className="mt-10 space-y-px overflow-hidden rounded-3xl border border-border/50 bg-card">
+        <div className="card-dark divide-y divide-white/[0.06] overflow-hidden !rounded-3xl">
           {whyWorkWithMe.map((item, i) => (
             <motion.div
               key={item.title}
@@ -30,7 +33,7 @@ export function WhyWorkWithMe() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="font-display text-xl font-bold leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl">
+                <h3 className="font-display text-xl font-bold leading-tight tracking-tight text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary sm:text-2xl">
                   {item.title}
                 </h3>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">

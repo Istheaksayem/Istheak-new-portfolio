@@ -7,7 +7,8 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="border-t border-border/50 bg-background">
+    <footer className="relative border-t border-white/[0.06] bg-[#030507]">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       <div className="mx-auto max-w-6xl px-6 py-10 sm:py-12">
         <div className="flex flex-col items-center gap-6 sm:gap-8 md:flex-row md:justify-between">
           <div className="flex flex-col items-center gap-2 md:items-start">
@@ -15,11 +16,10 @@ export function Footer() {
               onClick={scrollToTop}
               className="group text-lg font-bold tracking-tight"
             >
-              <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent transition-all duration-300 group-hover:from-emerald-400 group-hover:to-primary">
-                Istheak
+              <span className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#5eead4] to-[#22d3ee] text-sm font-extrabold text-[#031317] shadow-[0_0_18px_rgba(34,211,238,0.4)] transition-transform duration-500 group-hover:rotate-[-8deg]">IA</span>
+                <span className="text-[15px] font-extrabold tracking-wide text-white">ISTHEAK AHMED</span>
               </span>
-              <span className="text-primary">.</span>
-              <span> Ahmed</span>
             </button>
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
@@ -37,7 +37,7 @@ export function Footer() {
               href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
               aria-label="GitHub"
             >
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
@@ -48,7 +48,7 @@ export function Footer() {
               href={profile.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
               aria-label="LinkedIn"
             >
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
@@ -59,7 +59,7 @@ export function Footer() {
               href={profile.socials.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
               aria-label="Facebook"
             >
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
@@ -68,7 +68,7 @@ export function Footer() {
             </a>
             <a
               href={`mailto:${profile.socials.email}`}
-              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+              className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
               aria-label="Email"
             >
               <svg className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>

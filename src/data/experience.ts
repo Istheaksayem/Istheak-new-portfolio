@@ -5,11 +5,15 @@ export interface Experience {
   period: string;
   description: string;
   highlights: string[];
+  category?: string;
+  tech?: string[];
 }
 
 export const experiences: Experience[] = [
   {
     role: "MERN Stack Developer",
+    category: "Full-Stack Engineering",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Stripe"],
     company: "Self-Directed Projects",
     location: "Bangladesh",
     period: "2025 — Present",
@@ -24,6 +28,8 @@ export const experiences: Experience[] = [
   },
   {
     role: "Team Project Contributor",
+    category: "Team Collaboration",
+    tech: ["Next.js", "Socket.io", "Git", "Code Reviews"],
     company: "OnWay (Collaborative Build)",
     location: "Remote",
     period: "2025",
@@ -37,6 +43,8 @@ export const experiences: Experience[] = [
   },
   {
     role: "Freelance & Client Work",
+    category: "Client Delivery",
+    tech: ["Next.js", "Tailwind CSS", "Vercel", "Netlify"],
     company: "Independent",
     location: "Remote",
     period: "2025 — Present",
@@ -50,6 +58,8 @@ export const experiences: Experience[] = [
   },
   {
     role: "Complete Web Development Course",
+    category: "Education",
+    tech: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
     company: "Programming Hero",
     location: "Remote",
     period: "2024 — 2025",

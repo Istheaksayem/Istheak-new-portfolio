@@ -2,120 +2,114 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { Download, Rocket, Sprout, Code2, UserRound } from "lucide-react";
 import { profile } from "@/data/profile";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionBackground } from "@/components/ui/SectionBackground";
 
 const TIMELINE = [
-  { year: "2024", label: "Started Coding" },
-  { year: "2025", label: "Built Real-world Projects" },
-  { year: "2026", label: "Building Products & Experiences" },
+  { year: "2024", label: "Started Coding", icon: Sprout },
+  { year: "2025", label: "Built Real-world Projects", icon: Code2 },
+  { year: "2026", label: "Building Products & Experiences", icon: Rocket },
 ];
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 export function About() {
-  const imageRef = useRef<HTMLDivElement>(null);
-  const imageInView = useInView(imageRef, { once: true });
+  const imgWrap = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: imgWrap, offset: ["start end", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
     <section id="about" className="relative overflow-hidden section-padding">
       <SectionBackground variant="about" />
       <div className="container-fluid mx-auto max-w-6xl">
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-6 inline-block text-sm font-medium uppercase tracking-widest text-primary"
-        >
-          About
-        </motion.span>
+        <SectionHeading
+          icon={UserRound}
+          label="About Me"
+          title="I Don't Just Write Code. I Build"
+          highlight="Experiences."
+        />
 
-        <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-          <motion.span
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="block"
-          >
-            I DON&apos;T JUST WRITE CODE.
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="block text-gradient"
-          >
-            I BUILD EXPERIENCES.
-          </motion.span>
-        </h2>
-
-        <div className="mt-14 grid gap-12 lg:grid-cols-5 lg:gap-16">
-          <div className="lg:col-span-3">
-            <div className="space-y-4">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
+          <div>
+            <div className="space-y-5">
               {profile.bio.map((paragraph, i) => (
                 <motion.p
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="text-base leading-relaxed text-muted-foreground sm:text-lg"
+                  initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
+                  className="text-[15px] leading-relaxed text-white/70 sm:text-lg"
                 >
                   {paragraph}
                 </motion.p>
               ))}
             </div>
 
-            <div className="mt-10">
-              <p className="mb-5 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-                My Journey
-              </p>
-              <div className="relative space-y-6 border-l border-border/60 pl-6">
-                {TIMELINE.map((item, i) => (
-                  <motion.div
-                    key={item.year}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.12 }}
-                    className="relative"
-                  >
-                    <span className="absolute -left-[27px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary shadow-glow" />
-                    <p className="font-display text-xl font-semibold">{item.year}</p>
-                    <p className="text-sm text-muted-foreground">{item.label}</p>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="mt-10 grid gap-3 sm:grid-cols-3">
+              {TIMELINE.map((item, i) => (
+                <motion.div
+                  key={item.year}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: 0.1 + i * 0.1, ease: EASE }}
+                  whileHover={{ y: -4 }}
+                  className="card-dark group p-4"
+                >
+                  <item.icon className="mb-3 h-4 w-4 text-primary transition-transform duration-500 group-hover:scale-125" />
+                  <p className="font-display text-xl font-extrabold text-white">{item.year}</p>
+                  <p className="mt-1 text-xs leading-snug text-muted-foreground">{item.label}</p>
+                </motion.div>
+              ))}
             </div>
+
+            <motion.a
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="link"
+              className="btn-ghost group mt-10 h-12 px-6 text-sm"
+            >
+              <Download className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-y-0.5" />
+              View Resume
+            </motion.a>
           </div>
 
-          <div className="lg:col-span-2">
-            <motion.div
-              ref={imageRef}
-              initial={{ clipPath: "inset(100% 0 0 0)", opacity: 0 }}
-              animate={
-                imageInView
-                  ? { clipPath: "inset(0% 0 0 0)", opacity: 1 }
-                  : {}
-              }
-              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass relative aspect-[4/5] overflow-hidden rounded-3xl"
-            >
+          <motion.div
+            ref={imgWrap}
+            initial={{ clipPath: "inset(100% 0 0 0 round 1.5rem)", opacity: 0 }}
+            whileInView={{ clipPath: "inset(0% 0 0 0 round 1.5rem)", opacity: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.2, ease: EASE }}
+            className="group relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-white/[0.08]"
+          >
+            <motion.div style={{ y: imgY }} className="absolute -inset-[10%]">
               <Image
                 src={profile.image}
                 alt={profile.name}
                 fill
-                className="object-cover"
+                className="object-cover object-top transition-[filter,transform] duration-700 [filter:grayscale(0.35)_brightness(0.8)] group-hover:scale-105 group-hover:[filter:grayscale(0)_brightness(0.95)]"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="font-display text-lg font-semibold">{profile.name}</p>
-                <p className="text-sm text-muted-foreground">{profile.title}</p>
-              </div>
             </motion.div>
-          </div>
+            <div className="absolute inset-0 bg-[#0e7490] opacity-30 mix-blend-color transition-opacity duration-700 group-hover:opacity-0" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#05070a] via-[#05070a]/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <span className="pill-badge mb-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Based in Bangladesh
+              </span>
+              <p className="font-display text-xl font-bold text-white">{profile.name}</p>
+              <p className="text-sm text-white/60">{profile.title}</p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

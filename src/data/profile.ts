@@ -8,10 +8,10 @@ export const profile = {
     "I enjoy the full journey of full-stack development — designing clean interfaces, wiring up APIs, modeling data, and shipping features that solve real problems. Modern web technologies and thoughtful problem solving keep me excited to learn something new every single day.",
   ],
   stats: [
-    { label: "Months Learning", value: 12 },
-    { label: "Projects Built", value: 8 },
-    { label: "Technologies", value: 12 },
-    { label: "Certifications", value: 1 },
+    { label: "Months Learning", value: 12, suffix: "+", description: "Consistent, hands-on full-stack practice every day" },
+    { label: "Projects Built", value: 8, suffix: "+", description: "Production-style MERN apps with auth, payments & realtime" },
+    { label: "Technologies", value: 12, suffix: "+", description: "Modern frontend, backend & database tooling" },
+    { label: "Certification", value: 1, suffix: "", description: "Programming Hero — completed with excellence" },
   ],
   socials: {
     github: "https://github.com/Istheaksayem",

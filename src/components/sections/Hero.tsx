@@ -1,264 +1,245 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { ArrowDown, Code2 } from "lucide-react";
 import { profile } from "@/data/profile";
-import { SectionBackground } from "@/components/ui/SectionBackground";
+import { ScrollFrameCanvas } from "@/components/ui/ScrollFrameCanvas";
 
-const HEADLINE = ["BUILDING", "DIGITAL", "EXPERIENCES."];
+gsap.registerPlugin(ScrollTrigger);
+
+const LINE_1 = "ISTHEAK";
+const LINE_2 = "AHMED";
+const CHIPS = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript"];
+const PHILOSOPHY = ["I build solutions to", "real-world problems", "through code."];
+
+/** Teal → cyan → blue, sampled per letter so the gradient survives per-char 3D transforms. */
+const STOPS = [
+  [45, 212, 191],
+  [34, 211, 238],
+  [59, 130, 246],
+];
+function gradientAt(t: number) {
+  const seg = t < 0.5 ? 0 : 1;
+  const lt = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
+  const [a, b] = [STOPS[seg], STOPS[seg + 1]];
+  const c = a.map((v, i) => Math.round(v + (b[i] - v) * lt));
+  return `rgb(${c.join(",")})`;
+}
+
+export function scrollToSection(id: string) {
+  const el = document.querySelector(id);
+  const lenis = (window as unknown as {
+    lenis?: { scrollTo: (t: Element, o?: object) => void };
+  }).lenis;
+  if (lenis && el) lenis.scrollTo(el, { offset: -72 });
+  else el?.scrollIntoView({ behavior: "smooth" });
+}
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
 
-  // 3D tilt for the developer card
-  const rotX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-  const rotY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-  // Smooth mouse-following ambient glow (Motion springs — only tick on change)
-  const mx = useSpring(useMotionValue(50), {
-    stiffness: 55,
-    damping: 20,
-    restDelta: 0.01,
-  });
-  const my = useSpring(useMotionValue(28), {
-    stiffness: 55,
-    damping: 20,
-    restDelta: 0.01,
-  });
-  const mxPct = useTransform(mx, (v) => `${v}%`);
-  const myPct = useTransform(my, (v) => `${v}%`);
+      mm.add(
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          reduce: "(prefers-reduced-motion: reduce)",
+        },
+        (ctx) => {
+          const { reduce } = ctx.conditions as { reduce: boolean };
+          if (reduce) return;
 
-  const onSectionMove = (e: React.MouseEvent) => {
-    const r = sectionRef.current?.getBoundingClientRect();
-    if (!r) return;
-    mx.set(((e.clientX - r.left) / r.width) * 100);
-    my.set(((e.clientY - r.top) / r.height) * 100);
-  };
+          // ── 1. Intro: letters fly in from depth with rotation + blur ──
+          const intro = gsap.timeline({ delay: 1.6 });
+          intro
+            .from(".hero-badge", { y: 16, opacity: 0, filter: "blur(8px)", duration: 0.7, ease: "power3.out" })
+            .from(
+              ".hero-char",
+              {
+                opacity: 0,
+                rotateY: 95,
+                rotateX: -30,
+                z: -420,
+                yPercent: 40,
+                filter: "blur(14px)",
+                duration: 1.2,
+                stagger: { each: 0.055, from: "start" },
+                ease: "expo.out",
+              },
+              "-=0.4",
+            )
+            .from(".hero-sub", { y: 24, opacity: 0, filter: "blur(6px)", duration: 0.8, ease: "power3.out" }, "-=0.7")
+            .from(".hero-chip", { y: 14, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" }, "-=0.5")
+            .from(".hero-scroll", { opacity: 0, y: -10, duration: 0.6 }, "-=0.2");
 
-  const onCardMove = (e: React.MouseEvent) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setPointer({ x: px, y: py });
-    rotY.set((px - 0.5) * 14);
-    rotX.set(-(py - 0.5) * 14);
-  };
+          // ── 2. Scroll-scrubbed story (frames are scrubbed by ScrollFrameCanvas) ──
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.6,
+            },
+          });
 
-  const onCardLeave = () => {
-    rotX.set(0);
-    rotY.set(0);
-    setPointer({ x: 0.5, y: 0.5 });
-  };
+          tl.to(".hero-scroll", { opacity: 0, duration: 0.04 }, 0.01)
+            .to(
+              ".hero-intro",
+              { yPercent: -18, opacity: 0, scale: 0.96, filter: "blur(12px)", duration: 0.26, ease: "power1.in" },
+              0.06,
+            )
+            .fromTo(".hero-philo-pill", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.08 }, 0.46)
+            .fromTo(
+              ".hero-philo-line",
+              { yPercent: 115, opacity: 0 },
+              { yPercent: 0, opacity: 1, duration: 0.12, stagger: 0.04, ease: "power2.out" },
+              0.48,
+            )
+            .fromTo(".hero-philo-sub", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.1 }, 0.6)
+            .to(".hero-philo", { opacity: 0, y: -50, filter: "blur(8px)", duration: 0.1 }, 0.8)
+            .fromTo(".hero-cta", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.86)
+            .fromTo(".hero-fade", { opacity: 0.55 }, { opacity: 1, duration: 0.2 }, 0.8)
+            .set({}, {}, 1);
+        },
+      );
 
-  const scrollTo = (id: string) => {
-    const el = document.querySelector(id);
-    const lenis = (window as unknown as { lenis?: { scrollTo: (t: Element, o?: object) => void } }).lenis;
-    if (lenis && el) lenis.scrollTo(el, { offset: -80 });
-    else el?.scrollIntoView({ behavior: "smooth" });
-  };
+      return () => mm.revert();
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
       ref={sectionRef}
       id="hero"
-      onMouseMove={onSectionMove}
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16 sm:pt-24"
+      className="relative h-[280vh] motion-reduce:h-[100svh] md:h-[400vh]"
     >
-      {/* ── Interactive background ── */}
-      <SectionBackground variant="hero" />
-      {/* mouse-following glow */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={
-          {
-            "--mx": mxPct,
-            "--my": myPct,
-            background:
-              "radial-gradient(420px circle at var(--mx) var(--my), var(--aurora-indigo-soft), transparent 60%)",
-          } as unknown as React.CSSProperties
-        }
-      />
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+        <ScrollFrameCanvas
+          triggerRef={sectionRef}
+          fallbackSrc={profile.image}
+          fallbackAlt={profile.name}
+        />
 
-      <div className="container-fluid mx-auto grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* LEFT */}
-        <div className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-            </span>
-            <span className="text-xs font-medium tracking-wide text-muted-foreground">
-              Available for work
-            </span>
-          </motion.div>
+        {/* Cinematic overlays */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_45%,transparent_35%,rgba(3,5,7,0.85)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#05070a]/90 to-transparent" />
+        <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-background via-background/70 to-transparent opacity-55" />
 
-          <h1 className="font-display text-[clamp(2.75rem,13vw,7.5rem)] font-bold leading-[0.92] tracking-tight">
-            {HEADLINE.map((line, i) => (
-              <span key={line} className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{
-                    duration: 0.9,
-                    delay: 0.15 + i * 0.12,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`block ${i === 2 ? "text-gradient" : ""}`}
-                >
-                  {line}
-                </motion.span>
+        {/* ── Intro block (centered) ── */}
+        <div className="hero-intro absolute inset-0 flex items-center justify-center px-4 pt-16">
+          <div className="flex max-w-4xl flex-col items-center text-center">
+            <span className="hero-badge glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-medium text-white/80 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              MERN Stack Developer
+              <span className="text-primary">•</span>
+              Full-Stack Engineer
+            </span>
+
+            <h1
+              aria-label={`${LINE_1} ${LINE_2}`}
+              className="font-display text-[clamp(3.1rem,13vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.035em] [perspective:900px]"
+            >
+              <span aria-hidden className="block whitespace-nowrap text-white [transform-style:preserve-3d]">
+                {LINE_1.split("").map((ch, i) => (
+                  <span key={i} className="hero-char inline-block will-change-transform">
+                    {ch}
+                  </span>
+                ))}
               </span>
-            ))}
-          </h1>
+              <span aria-hidden className="block whitespace-nowrap [transform-style:preserve-3d]">
+                {LINE_2.split("").map((ch, i) => (
+                  <span
+                    key={i}
+                    className="hero-char inline-block will-change-transform"
+                    style={{
+                      color: gradientAt(i / (LINE_2.length - 1)),
+                      textShadow: "0 0 40px rgba(34,211,238,0.25)",
+                    }}
+                  >
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            I&apos;m{" "}
-            <span className="font-medium text-foreground">
-              {profile.name}
-            </span>{" "}
-            — a MERN Stack / Full-Stack Developer focused on building modern,
-            scalable and engaging web applications.
-          </motion.p>
+            <p className="hero-sub mt-6 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-lg md:text-xl">
+              Full Stack Developer building{" "}
+              <span className="font-semibold text-white">scalable MERN applications</span>{" "}
+              and{" "}
+              <span className="font-semibold text-white">high-performance</span>{" "}
+              interactive web experiences.
+            </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.6 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <button
-              onClick={() => scrollTo("#projects")}
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 text-sm font-medium text-background transition-all hover:shadow-glow"
-            >
-              Explore My Work
-              <svg
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
-              </svg>
-            </button>
-            <button
-              onClick={() => scrollTo("#contact")}
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-7 text-sm font-medium transition-all hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-            >
-              Let&apos;s Talk
-            </button>
-          </motion.div>
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {CHIPS.map((c) => (
+                <span key={c} className="hero-chip chip !bg-black/40 backdrop-blur-sm">
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* RIGHT — Developer card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 flex justify-center lg:justify-end"
-        >
-          <motion.div
-            ref={cardRef}
-            onMouseMove={onCardMove}
-            onMouseLeave={onCardLeave}
-            style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 1000 }}
-            className="glass relative w-full max-w-sm rounded-3xl p-7 shadow-glow"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            />
-            {/* glow following cursor inside card */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-3xl"
-              style={{
-                background: `radial-gradient(220px circle at ${pointer.x * 100}% ${
-                  pointer.y * 100
-                }%, rgba(99,102,241,0.18), transparent 65%)`,
-              }}
-            />
-
-            <div className="relative flex items-center gap-4">
-              <div className="relative h-16 w-16 overflow-hidden rounded-2xl ring-1 ring-border">
-                <Image
-                  src={profile.image}
-                  alt={profile.name}
-                  fill
-                  className="object-cover"
-                  sizes="64px"
-                />
-              </div>
-              <div>
-                <p className="font-mono text-xs text-primary">&lt; ISTHEAK /&gt;</p>
-                <p className="text-lg font-semibold">Full Stack Developer</p>
-              </div>
-            </div>
-
-            <div className="relative mt-6 space-y-2.5">
-              {["Next.js", "React", "Node.js", "MongoDB", "TypeScript"].map(
-                (tech) => (
-                  <div
-                    key={tech}
-                    className="flex items-center gap-2 text-sm text-muted-foreground"
+        {/* ── Philosophy block (left-aligned, revealed mid-scroll) ── */}
+        <div className="hero-philo pointer-events-none absolute inset-0 flex items-center px-5 sm:px-10 lg:px-[6vw]">
+          <div className="max-w-3xl text-center md:text-left">
+            <span className="hero-philo-pill pill-badge opacity-0">
+              <Code2 className="h-3.5 w-3.5" /> Philosophy &amp; Vision
+            </span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,5.4vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">
+              {PHILOSOPHY.map((line, i) => (
+                <span key={line} className="-mb-[0.12em] block overflow-hidden pb-[0.14em]">
+                  <span
+                    className={`hero-philo-line block opacity-0 ${
+                      i === 2 ? "text-gradient" : ""
+                    }`}
                   >
-                    <span className="h-1 w-1 rounded-full bg-primary" />
-                    {tech}
-                  </div>
-                ),
-              )}
-            </div>
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h2>
+            <p className="hero-philo-sub mt-5 max-w-lg text-base text-white/65 opacity-0 sm:text-lg md:mx-0 mx-auto">
+              Translating complex business requirements into fluid, accessible
+              and resilient digital architectures.
+            </p>
+          </div>
+        </div>
 
-            <div className="relative mt-6 flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3 py-2 text-xs font-medium text-secondary">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-              </span>
-              Available for work
-            </div>
-          </motion.div>
-        </motion.div>
+        {/* ── CTA (end of sequence) ── */}
+        <div className="hero-cta absolute inset-x-0 bottom-[9%] flex flex-wrap justify-center gap-3 px-4 invisible opacity-0 motion-reduce:visible motion-reduce:opacity-100">
+          <button
+            data-cursor="link"
+            onClick={() => scrollToSection("#experience")}
+            className="btn-primary group h-12 px-7 text-sm"
+          >
+            Explore Experience
+            <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+          </button>
+          <button
+            data-cursor="link"
+            onClick={() => scrollToSection("#projects")}
+            className="btn-ghost h-12 px-7 text-sm"
+          >
+            View Projects
+          </button>
+        </div>
+
+        {/* Scroll hint */}
+        <div className="hero-scroll absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-white/50">
+          <span className="flex h-9 w-5 justify-center rounded-full border border-white/25 pt-1.5">
+            <span className="h-2 w-0.5 animate-bounce rounded-full bg-primary" />
+          </span>
+          Scroll
+        </div>
       </div>
-
-      {/* scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground"
-        >
-          <span>Scroll</span>
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-          </svg>
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

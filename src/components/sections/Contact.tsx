@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SectionBackground } from "@/components/ui/SectionBackground";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { MessageSquare } from "lucide-react";
 import { profile } from "@/data/profile";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -240,49 +242,17 @@ export function Contact() {
   return (
     <AnimatedSection
       id="contact"
-      className="relative overflow-hidden bg-muted/30 px-6 py-24 sm:py-32"
+      className="relative overflow-hidden section-padding px-4 sm:px-6"
     >
       <SectionBackground variant="contact" />
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 max-w-3xl">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-4 inline-block text-sm font-medium uppercase tracking-widest text-primary"
-          >
-            Contact
-          </motion.span>
-          <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="block"
-            >
-              HAVE AN IDEA?
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="block text-gradient"
-            >
-              LET&apos;S BUILD IT.
-            </motion.span>
-          </h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-5 text-lg text-muted-foreground"
-          >
-            Tell me about your project — I&apos;ll get back to you as soon as possible.
-          </motion.p>
-        </div>
+        <SectionHeading
+          icon={MessageSquare}
+          label="Get In Touch"
+          title="Have An Idea? Let's"
+          highlight="Build It."
+          description="Tell me about your project and I'll get back to you as soon as possible."
+        />
 
         <div className="grid gap-12 lg:grid-cols-5 lg:gap-16">
           <motion.form
@@ -291,7 +261,7 @@ export function Contact() {
             viewport={{ once: true }}
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 lg:col-span-3"
+            className="card-dark space-y-5 p-6 sm:p-8 lg:col-span-3"
           >
 
 
@@ -309,7 +279,7 @@ export function Contact() {
                 onChange={(e) => handleChange("name", e.target.value)}
                 onBlur={() => handleBlur("name")}
                 aria-invalid={!!errors.name}
-                className={`w-full rounded-xl border bg-background px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2 focus:ring-primary/10 ${
+                className={`w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all duration-300 focus:bg-white/[0.05] focus:ring-4 focus:ring-primary/10 ${
                   errors.name
                     ? "border-red-500 focus:border-red-500"
                     : "border-border focus:border-primary"
@@ -333,7 +303,7 @@ export function Contact() {
                 onChange={(e) => handleChange("email", e.target.value)}
                 onBlur={() => handleBlur("email")}
                 aria-invalid={!!errors.email}
-                className={`w-full rounded-xl border bg-background px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2 focus:ring-primary/10 ${
+                className={`w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all duration-300 focus:bg-white/[0.05] focus:ring-4 focus:ring-primary/10 ${
                   errors.email
                     ? "border-red-500 focus:border-red-500"
                     : "border-border focus:border-primary"
@@ -357,7 +327,7 @@ export function Contact() {
                 onChange={(e) => handleChange("message", e.target.value)}
                 onBlur={() => handleBlur("message")}
                 aria-invalid={!!errors.message}
-                className={`w-full resize-none rounded-xl border bg-background px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2 focus:ring-primary/10 ${
+                className={`w-full resize-none rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all duration-300 focus:bg-white/[0.05] focus:ring-4 focus:ring-primary/10 ${
                   errors.message
                     ? "border-red-500 focus:border-red-500"
                     : "border-border focus:border-primary"
@@ -373,13 +343,13 @@ export function Contact() {
             </div>
 
             {/* Submit */}
-            <MagneticButton strength={0.15}>
+            <MagneticButton strength={0.15} className="w-full">
               <motion.button
                 type="submit"
                 whileHover={!isSending ? { scale: 1.02 } : undefined}
                 whileTap={!isSending ? { scale: 0.98 } : undefined}
                 disabled={isSending}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-8 text-sm font-medium text-background transition-all hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-70"
+                className="btn-primary h-12 w-full px-8 text-sm disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSending ? (
                   <>
@@ -404,8 +374,8 @@ export function Contact() {
             transition={{ delay: 0.2 }}
             className="space-y-4 lg:col-span-2"
           >
-            <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-              <h3 className="mb-3 text-sm font-semibold">Email</h3>
+            <div className="card-dark p-6">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Email</h3>
               <button
                 onClick={copyEmail}
                 className="group flex w-full items-center justify-between rounded-xl border border-border/50 px-4 py-3 text-sm text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5"
@@ -417,8 +387,8 @@ export function Contact() {
               </button>
             </div>
 
-            <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-              <h3 className="mb-3 text-sm font-semibold">Location</h3>
+            <div className="card-dark p-6">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Location</h3>
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
                 <svg className="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -428,14 +398,14 @@ export function Contact() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-              <h3 className="mb-3 text-sm font-semibold">Social</h3>
+            <div className="card-dark p-6">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Social</h3>
               <div className="flex gap-3">
                 <a
                   href={profile.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -445,7 +415,7 @@ export function Contact() {
                   href={profile.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -455,7 +425,7 @@ export function Contact() {
                   href={profile.socials.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-glow"
                 >
                   <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.969h-1.513c-1.491 0-1.956.93-1.956 1.886v2.262h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
