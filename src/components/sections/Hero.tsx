@@ -7,6 +7,8 @@ import { useGSAP } from "@gsap/react";
 import { ArrowDown, Code2 } from "lucide-react";
 import { profile } from "@/data/profile";
 import { ScrollFrameCanvas } from "@/components/ui/ScrollFrameCanvas";
+import { gradientAt } from "@/lib/gradient";
+import { onIntroDone } from "@/lib/intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,20 +16,6 @@ const LINE_1 = "ISTHEAK";
 const LINE_2 = "AHMED";
 const CHIPS = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript"];
 const PHILOSOPHY = ["I build solutions to", "real-world problems", "through code."];
-
-/** Teal → cyan → blue, sampled per letter so the gradient survives per-char 3D transforms. */
-const STOPS = [
-  [45, 212, 191],
-  [34, 211, 238],
-  [59, 130, 246],
-];
-function gradientAt(t: number) {
-  const seg = t < 0.5 ? 0 : 1;
-  const lt = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
-  const [a, b] = [STOPS[seg], STOPS[seg + 1]];
-  const c = a.map((v, i) => Math.round(v + (b[i] - v) * lt));
-  return `rgb(${c.join(",")})`;
-}
 
 export function scrollToSection(id: string) {
   const el = document.querySelector(id);
@@ -54,8 +42,9 @@ export function Hero() {
           const { reduce } = ctx.conditions as { reduce: boolean };
           if (reduce) return;
 
-          // ── 1. Intro: letters fly in from depth with rotation + blur ──
-          const intro = gsap.timeline({ delay: 1.6 });
+          // ── 1. Intro: letters fly in from depth as the splash iris opens ──
+          const intro = gsap.timeline({ paused: true, delay: 0.15 });
+          const stopWaiting = onIntroDone(() => intro.play());
           intro
             .from(".hero-badge", { y: 16, opacity: 0, filter: "blur(8px)", duration: 0.7, ease: "power3.out" })
             .from(
@@ -106,6 +95,8 @@ export function Hero() {
             .fromTo(".hero-cta", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.86)
             .fromTo(".hero-fade", { opacity: 0.55 }, { opacity: 1, duration: 0.2 }, 0.8)
             .set({}, {}, 1);
+
+          return stopWaiting;
         },
       );
 

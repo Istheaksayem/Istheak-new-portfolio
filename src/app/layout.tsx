@@ -7,7 +7,7 @@ import { LenisProvider } from "@/components/layout/LenisProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { ScrollProgressRing } from "@/components/ui/ScrollProgressRing";
-import { Loader } from "@/components/ui/Loader";
+import { IntroSequence } from "@/components/intro/IntroSequence";
 import { DevTerminal } from "@/components/ui/DevTerminal";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 
@@ -52,7 +52,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full bg-background font-sans text-foreground antialiased">
-        <Loader />
+        <IntroSequence />
         <CustomCursor />
         <NoiseOverlay />
         <ScrollProgressRing />
