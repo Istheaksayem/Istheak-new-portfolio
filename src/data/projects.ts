@@ -10,6 +10,29 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+
+{
+  title: "Wisdom National Cadet Academy — School Management System",
+  description:
+    "A comprehensive school management system for Wisdom National Cadet Academy featuring a bilingual website (English & Bangla), online admission applications, student and teacher management, attendance tracking, academic management, examinations and results, fee management, role-based dashboards (Super Admin, Teachers, and Students), website CMS, announcements, and secure authentication with email OTP verification.",
+  tags: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Mongoose",
+    "Auth.js",
+    "JWT",
+    "Cloudinary"
+  ],
+  image: "/wisdom-nca.jpg.png",
+  liveUrl: "https://www.wisdomnca.com",
+  category: "Full-Stack",
+  featured: true,
+},
   {
     title: "Mirsarai General Hospital Management System",
     description:
